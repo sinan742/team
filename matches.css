@@ -1,0 +1,395 @@
+/* ------------------------------------ */
+/* Global Styles & Fonts              */
+/* ------------------------------------ */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap');
+
+/* Define color palette for "Black & Grey" theme */
+:root {
+    --clr-primary: #999999;       /* Main Grey Accent */
+    --clr-primary-dark: #cccccc; /* Lighter Grey for hover */
+    --clr-dark: #ffffff;         /* Headings / Bright Text */
+    --clr-text: #e0e0e0;         /* Main Body Text (Light Grey) */
+    --clr-surface: #1e1e1e;       /* Surface BG (Headers, Cards) */
+    --clr-bg: #121212;           /* Main Page Background (Black) */
+    --clr-border: #333333;       /* Subtle borders */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    background-color: var(--clr-bg);
+    color: var(--clr-text);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ------------------------------------ */
+/* Header & Navigation Bar            */
+/* ------------------------------------ */
+.main-header {
+    background-color: var(--clr-surface);
+    padding: 1rem 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky; /* Keeps header on top */
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--clr-border);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 40px;
+    margin-right: 10px;
+    /* Invert logo for dark mode if it's not transparent */
+    /* filter: invert(1); */ 
+}
+
+.logo span {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--clr-dark);
+}
+
+.nav-menu .nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-menu .nav-links li {
+    margin-left: 30px;
+}
+
+.nav-menu .nav-links a {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--clr-text);
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+.nav-menu .nav-links a:hover {
+    color: var(--clr-primary);
+}
+
+.social-icons {
+    display: flex;
+    gap: 20px;
+}
+
+.social-icons a {
+    font-size: 1.2rem;
+    color: var(--clr-text);
+    transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+    color: var(--clr-primary);
+}
+
+/* Hamburger for mobile navigation */
+.hamburger {
+    display: none; /* Hidden on desktop */
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger .bar {
+    width: 25px;
+    height: 3px;
+    background-color: var(--clr-text);
+    transition: all 0.3s ease;
+}
+
+/* ------------------------------------ */
+/* Matches Page Styles                */
+/* ------------------------------------ */
+.matches-page {
+    /* Add padding to account for the sticky header's height */
+    padding-top: 60px; 
+}
+
+.matches-hero-container {
+    /* TODO: Replace this with your own stadium picture! 
+      Find a good image and save it as 'images/stadium.jpg'
+    */
+    background-image: url('https://www.mancity.com/meta/media/010bbl0r/academystadium.jpg?width=500');
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    min-height: 40vh; /* 40% of the viewport height */
+    padding: 3rem 20px;
+}
+
+.matches-hero-overlay {
+    /* This is the dark tint over the image */
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6); 
+    z-index: 1;
+}
+
+.matches-hero-content {
+    position: relative;
+    z-index: 2; /* Sits on top of the overlay */
+    color: var(--clr-dark); /* White text */
+}
+
+.matches-hero-content h1 {
+    font-size: 3.5rem;
+    font-weight: 900;
+}
+
+.matches-hero-content p {
+    font-size: 1.3rem;
+    color: var(--clr-primary); /* Accent grey */
+}
+
+/* Container for the list of matches */
+.matches-list-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 20px;
+}
+
+.match-card {
+    background: var(--clr-surface);
+    border-radius: 8px;
+    margin-bottom: 2rem;
+    border: 1px solid var(--clr-border);
+    overflow: hidden;
+    display: flex;
+    flex-direction: row;
+    transition: box-shadow 0.3s ease;
+}
+
+.match-card:hover {
+    /* --clr-primary is #999, so this is a faint grey glow */
+    box-shadow: 0 0 15px rgba(153, 153, 153, 0.2); 
+    border-color: var(--clr-primary);
+}
+
+.match-info {
+    padding: 1.5rem;
+    flex-grow: 1; /* Makes this section take most of the space */
+}
+
+.match-competition {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--clr-primary);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.match-teams {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1.5rem;
+}
+
+.team {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--clr-text);
+}
+
+.team img {
+    height: 40px;
+    width: 40px;
+    object-fit: contain;
+}
+
+.match-score {
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--clr-dark);
+    padding: 0 1rem;
+}
+
+/* Style for past matches */
+.past-match .match-score {
+    color: var(--clr-primary); /* Make result grey */
+}
+
+.match-details p {
+    font-size: 0.9rem;
+    color: var(--clr-text);
+    margin-bottom: 5px;
+}
+
+.match-details i {
+    margin-right: 10px;
+    color: var(--clr-primary);
+    width: 15px; /* Helps align the text */
+}
+
+.match-ticket-link {
+    background: var(--clr-border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    min-width: 180px;
+}
+
+/* Generic Button Styles */
+.btn-primary, .btn-secondary {
+    padding: 12px 20px;
+    border-radius: 5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    transition: 0.3s ease;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--clr-primary);
+    color: var(--clr-bg);
+    border: 2px solid var(--clr-primary);
+}
+.btn-primary:hover {
+    background-color: var(--clr-primary-dark);
+    border-color: var(--clr-primary-dark);
+}
+
+.btn-secondary {
+    background-color: transparent;
+    color: var(--clr-primary);
+    border: 2px solid var(--clr-primary);
+}
+.btn-secondary:hover {
+    background-color: var(--clr-primary);
+    color: var(--clr-bg);
+}
+
+
+/* ------------------------------------ */
+/* Footer                             */
+/* ------------------------------------ */
+.main-footer {
+    background-color: var(--clr-surface);
+    color: var(--clr-primary);
+    text-align: center;
+    padding: 1.5rem 0;
+    font-size: 0.9rem;
+    margin-top: 2rem;
+    border-top: 1px solid var(--clr-border);
+}
+
+/* ------------------------------------ */
+/* Responsive Design (Mobile)         */
+/* ------------------------------------ */
+
+/* For Tablets and Mobile devices (max-width: 768px) */
+@media (max-width: 768px) {
+    .social-icons {
+        display: none; /* Hide social icons on mobile */
+    }
+
+    .nav-links {
+        position: fixed;
+        right: -100%; /* Off-screen by default */
+        top: 60px; /* Below header (adjust if header height changes) */
+        flex-direction: column;
+        background-color: var(--clr-surface);
+        width: 70%;
+        height: calc(100vh - 60px); 
+        text-align: center;
+        transition: right 0.3s ease-in-out;
+        z-index: 90;
+        box-shadow: -2px 0 5px rgba(0,0,0,0.1);
+        padding-top: 20px;
+        border-left: 1px solid var(--clr-border);
+    }
+
+    .nav-links.active {
+        right: 0; /* Slide in */
+    }
+
+    .nav-links li {
+        margin: 20px 0;
+    }
+
+    .hamburger {
+        display: flex; /* Show hamburger on mobile */
+        z-index: 91; 
+    }
+
+    /* Hamburger "X" animation */
+    .hamburger.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+    .hamburger.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+    }
+
+    .matches-hero-content h1 {
+        font-size: 2.5rem;
+    }
+}
+
+/* Specific tweaks for match cards on mobile */
+@media (max-width: 600px) {
+    .match-card {
+        flex-direction: column; /* Stack card vertically on mobile */
+    }
+
+    .match-ticket-link {
+        border-top: 1px solid var(--clr-border);
+    }
+
+    .match-teams {
+        flex-direction: column; /* Stack teams vertically */
+        gap: 1rem;
+    }
+
+    /* Puts the home team on top, score in middle, away team last */
+    .team.team-home { order: 1; }
+    .match-score { order: 2; }
+    .team.team-away { order: 3; }
+}

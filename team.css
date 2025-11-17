@@ -1,0 +1,276 @@
+/* ------------------------------------ */
+/* Global Styles & Fonts              */
+/* ------------------------------------ */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700;900&display=swap');
+
+/* Define color palette for "Black & Grey" theme */
+:root {
+    --clr-primary: #999999;       /* Main Grey Accent */
+    --clr-primary-dark: #cccccc; /* Lighter Grey for hover */
+    --clr-dark: #ffffff;         /* Headings / Bright Text */
+    --clr-text: #e0e0e0;         /* Main Body Text (Light Grey) */
+    --clr-surface: #1e1e1e;       /* Surface BG (Headers, Cards) */
+    --clr-bg: #121212;           /* Main Page Background (Black) */
+    --clr-border: #333333;       /* Subtle borders */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Roboto', sans-serif;
+    line-height: 1.6;
+    background-color: var(--clr-bg);
+    color: var(--clr-text);
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+/* ------------------------------------ */
+/* Header & Navigation Bar            */
+/* ------------------------------------ */
+.main-header {
+    background-color: var(--clr-surface);
+    padding: 1rem 0;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: sticky; /* Keeps header on top */
+    top: 0;
+    z-index: 100;
+    border-bottom: 1px solid var(--clr-border);
+}
+
+.header-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo a {
+    display: flex;
+    align-items: center;
+}
+
+.logo img {
+    height: 40px;
+    margin-right: 10px;
+}
+
+.logo span {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--clr-dark);
+}
+
+.nav-menu .nav-links {
+    list-style: none;
+    display: flex;
+}
+
+.nav-menu .nav-links li {
+    margin-left: 30px;
+}
+
+.nav-menu .nav-links a {
+    font-weight: 700;
+    font-size: 0.95rem;
+    color: var(--clr-text);
+    text-transform: uppercase;
+    transition: color 0.3s ease;
+}
+
+.nav-menu .nav-links a:hover {
+    color: var(--clr-primary);
+}
+
+.social-icons {
+    display: flex;
+    gap: 20px;
+}
+
+.social-icons a {
+    font-size: 1.2rem;
+    color: var(--clr-text);
+    transition: color 0.3s ease;
+}
+
+.social-icons a:hover {
+    color: var(--clr-primary);
+}
+
+/* Hamburger for mobile navigation */
+.hamburger {
+    display: none; /* Hidden on desktop */
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+.hamburger .bar {
+    width: 25px;
+    height: 3px;
+    background-color: var(--clr-text);
+    transition: all 0.3s ease;
+}
+
+/* ------------------------------------ */
+/* Team Page Content                  */
+/* ------------------------------------ */
+.team-page {
+    /* Add padding to account for the sticky header's height */
+    padding-top: 60px; 
+}
+
+.team-header-container {
+    text-align: center;
+    padding: 3rem 20px;
+    background-color: #000; /* Pure black for contrast */
+    color: var(--clr-dark);
+}
+
+.team-header-container h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 0.5rem;
+}
+
+.team-header-container p {
+    font-size: 1.2rem;
+    color: var(--clr-primary); /* Use accent grey */
+}
+
+/* Grid for player cards */
+.team-grid-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 20px;
+}
+
+.team-grid {
+    display: grid;
+    /* This makes it responsive: it creates as many 280px columns as fit */
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+}
+
+/* Player card styles */
+.player-card {
+    background: var(--clr-surface);
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    overflow: hidden;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid var(--clr-border);
+}
+
+.player-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    border-color: var(--clr-primary); /* Highlight with accent */
+}
+
+.player-image img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    object-position: top center; /* Focus on the top of the image */
+    opacity: 0.9;
+    transition: opacity 0.3s ease;
+}
+
+.player-card:hover .player-image img {
+    opacity: 1;
+}
+
+.player-info {
+    padding: 1.5rem;
+}
+
+.player-info h3 {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.5rem;
+    color: var(--clr-dark);
+}
+
+.player-info p {
+    font-size: 1rem;
+    color: var(--clr-primary);
+    font-weight: 700;
+}
+
+
+/* ------------------------------------ */
+/* Footer                             */
+/* ------------------------------------ */
+.main-footer {
+    background-color: var(--clr-surface);
+    color: var(--clr-primary);
+    text-align: center;
+    padding: 1.5rem 0;
+    font-size: 0.9rem;
+    margin-top: 2rem;
+    border-top: 1px solid var(--clr-border);
+}
+
+/* ------------------------------------ */
+/* Responsive Design (Mobile Menu)    */
+/* ------------------------------------ */
+
+/* For Tablets and Mobile devices (max-width: 768px) */
+@media (max-width: 768px) {
+    .social-icons {
+        display: none; /* Hide social icons on mobile */
+    }
+
+    .nav-links {
+        position: fixed;
+        right: -100%; /* Off-screen by default */
+        top: 60px; /* Below header (adjust if header height changes) */
+        flex-direction: column;
+        background-color: var(--clr-surface);
+        width: 70%;
+        height: calc(100vh - 60px); 
+        text-align: center;
+        transition: right 0.3s ease-in-out;
+        z-index: 90;
+        box-shadow: -2px 0 5px rgba(0,0,0,0.1);
+        padding-top: 20px;
+        border-left: 1px solid var(--clr-border);
+    }
+
+    .nav-links.active {
+        right: 0; /* Slide in */
+    }
+
+    .nav-links li {
+        margin: 20px 0;
+    }
+
+    .hamburger {
+        display: flex; /* Show hamburger on mobile */
+        z-index: 91; 
+    }
+
+    /* Hamburger "X" animation */
+    .hamburger.active .bar:nth-child(2) {
+        opacity: 0;
+    }
+    .hamburger.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+    }
+}
